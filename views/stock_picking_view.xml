@@ -1,0 +1,25 @@
+<odoo>
+    <!-- نعدل على فورم stock.move عشان نعرض الخصم -->
+    <record id="view_move_form_inherit_discount" model="ir.ui.view">
+        <field name="name">stock.move.form.inherit.discount</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <field name="x_discount"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- كمان في التري بتاعة العمليات (Operations) -->
+    <record id="view_move_tree_inherit_discount" model="ir.ui.view">
+        <field name="name">stock.move.tree.inherit.discount</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='product_uom_qty']" position="after">
+                <field name="x_discount"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
