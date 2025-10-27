@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Inherit Stock Picking Form -->
     <record id="view_picking_form_inherit_discount_line" model="ir.ui.view">
         <field name="name">stock.picking.form.inherit.discount.line</field>
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
-            <!-- Add Discount and New Price in operations table -->
             <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
                 <field name="x_discount"/>
                 <field name="x_price_after_discount" readonly="1"/>

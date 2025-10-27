@@ -1,4 +1,4 @@
-from odoo import models, fields, api
+from odoo import models, fields
 
 class StockMove(models.Model):
     _inherit = "stock.move"
@@ -10,7 +10,6 @@ class StockMove(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        # لو اتغير الخصم على الموف، نعمل مزامنة مع purchase.order.line
         if "x_discount" in vals:
             for move in self:
                 if move.purchase_line_id:
